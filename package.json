@@ -1,0 +1,11 @@
+{
+  "name": "model7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive explainer of the Model 7 claims and Anthropic's paper 'Scaling agentic discovery reveals anomalous biological phenomena' (2026)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
