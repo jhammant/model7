@@ -13,6 +13,14 @@ hundred Mythos 5.2 agents were very close. These scores count ideas graded
 by AI. Only four conjectures had early lab evidence at publication.
 Anthropic has kept Model 7 internal.
 
+## What it means
+
+The page's "What this means for the world" section sets out our reading, each
+point tied to the sources: good ideas in biology are getting cheap, the lab
+bench becomes the bottleneck, possible new medical tools still need years of
+testing, the same speed-up is reaching AI research itself, and Anthropic is
+holding Model 7 back while it works on safeguards.
+
 ## Run locally
 
 Use Python 3 to serve the static files from the repository root.

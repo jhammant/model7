@@ -169,6 +169,61 @@ export const RISK = {
   ],
 };
 
+// What this means for the world. Our interpretation, each point tied to what the sources say.
+// `source` is a key of SOURCES; `basis` names the part of it the point rests on.
+export const WORLD = [
+  {
+    area: 'Science',
+    title: 'Good ideas stop being the scarce part',
+    text: 'In a few months, teams of agents working with a small group of scientists produced hundreds of conjectures. Anthropic says its scientists would normally be lucky to have a handful of ideas this strong in a year. Per token, the yield of top-rated leads rose about fiftyfold across six models. If that continues, the hard part of discovery moves from having the idea to checking it.',
+    source: 'paper',
+    basis: 'Fig. 4g; announcement',
+  },
+  {
+    area: 'The lab bench',
+    title: 'Experiments do not speed up like tokens',
+    text: 'Of 270 conjectures, 4 have early lab evidence. Pipettes, cell cultures and peer review run at human speed. Anthropic is offering up to $100 million in grants to buy that bench time, and asks labs to publish results within six months, including the ones that fail. Expect more of the world\'s lab capacity to go on testing machine-made ideas.',
+    source: 'announcement',
+    basis: '"How to apply"; paper, Discussion',
+  },
+  {
+    area: 'Medicine',
+    title: 'New tools, if they hold up',
+    text: 'The catalog lists about 60 candidate natural gene editors, one new family of DNA-cutting enzymes (FRIDGE) with early lab support, and a more speculative link between how cells reuse cut RNA and autoimmune disease after infections. Any route to patients still runs through years of experiments and trials.',
+    source: 'announcement',
+    basis: '"Conjectures across the tree of life"',
+  },
+  {
+    area: 'AI itself',
+    title: 'The same curve is pointing at AI research',
+    text: 'Anthropic says Model 7 crosses its "Automated R&D in key domains" threshold (it stresses that AI research is not fully automated) and estimates AI capability is now improving at about 2.17 times its historical pace, partly because AI is helping. The biology result is one visible example of a wider speed-up.',
+    source: 'riskUpdate',
+    basis: 'Sections 1 and 2',
+  },
+  {
+    area: 'Safety',
+    title: 'Capability is arriving faster than certainty',
+    text: 'Anthropic has kept Model 7 internal, delayed its next major training run by at least six weeks, and now calls the catastrophic risk from this speed-up "uncertain" rather than low. Biology is dual use: researchers get these models through a verification programme with safeguards built for biological work.',
+    source: 'riskUpdate',
+    basis: 'Sections 1 and 3; announcement, "How to apply"',
+  },
+  {
+    area: 'Work',
+    title: 'Scientists become editors and testers',
+    text: 'In the paper, people chose questions, challenged the agents\' reasoning in a shared forum and decided what was worth testing. The agents organised themselves into coordinators, tool builders, red teams and auditors. The human job shifts towards judgement, taste and the experiment.',
+    source: 'paper',
+    basis: 'Results; Supplementary Fig. 7j',
+  },
+];
+
+// What would show whether this holds up (dates stated in the announcement).
+export const WATCH = [
+  'Grant reviews start in the first week of January 2027. Lab results, including failures, are due within six months of each award.',
+  'Outside scientists checking the catalog: how many conjectures turn out to be known already, or wrong.',
+  'Whether Model 7, or a model like it, is released, and with what safeguards.',
+  'Peer review of the paper, and whether other labs see the same scaling with their own models.',
+];
+
 // Grants (stated in the announcement).
 export const GRANTS = {
   total: 'up to $100 million',

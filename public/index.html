@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Is one Model 7 worth 30 Mythos agents? | Hammant Labs</title>
-  <meta name="description" content="Compare Claude teams in Anthropic’s biology experiment. Check the viral claims against the figures and see how many leads reached the lab.">
+  <meta name="description" content="Is one Model 7 agent worth 30 Mythos agents? What Anthropic’s Claude Conjectures paper actually shows, what it means for science, medicine and AI, and how the viral claims stack up.">
   <link rel="canonical" href="https://model7.hammantlabs.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://model7.hammantlabs.com/">
   <meta property="og:title" content="Is one Model 7 worth 30 Mythos agents?">
-  <meta property="og:description" content="Try the team-size calculator and check the claims against Anthropic’s Claude Conjectures paper.">
+  <meta property="og:description" content="What Anthropic’s Claude Conjectures paper shows, what it means for the world, and an interactive check of the viral Model 7 claims.">
   <meta property="og:image" content="https://model7.hammantlabs.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Is one Model 7 worth 30 Mythos agents?">
-  <meta name="twitter:description" content="Try the team-size calculator and check the Claude Conjectures claims against the figures.">
+  <meta name="twitter:description" content="What Anthropic’s Claude Conjectures paper shows, what it means for the world, and an interactive check of the viral Model 7 claims.">
   <meta name="twitter:image" content="https://model7.hammantlabs.com/og.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -31,6 +31,7 @@
         <a href="#study">The study</a>
         <a href="#calculator">Calculator</a>
         <a href="#claims">Claims check</a>
+        <a href="#world">What it means</a>
         <a href="#sources">Sources</a>
         <a class="github" href="https://github.com/jhammant/model7">
           <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
@@ -45,12 +46,12 @@
       <div class="intro">
         <div class="byline">Independent explainer <span aria-hidden="true">/</span> <time id="date"></time></div>
         <h1>Is one Model 7 worth<br> <span class="marked">30<svg aria-hidden="true" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M1 9Q41 -1 98 5Q101 7 95 7Q53 5 3 13Z" fill="#c85f47"/></svg></span> Mythos agents?</h1>
-        <p>What Anthropic’s Claude Conjectures paper actually shows, checked against the posts going round.</p>
+        <p>What Anthropic’s Claude Conjectures paper actually shows, what it means for the world, and how the posts going round stack up.</p>
         <div class="actions">
           <a class="primary" href="#calculator">Try the calculator
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg>
           </a>
-          <a data-source="paper">Read the paper <span aria-hidden="true">↗</span></a>
+          <a href="#world">What it means for the world <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="illustration" aria-hidden="true"></div>
@@ -61,6 +62,7 @@
         <h2 id="short">The short answer</h2>
         <p>The chart is real. The gap is striking. <span id="answer"></span></p>
         <p>These are AI-graded leads, not confirmed discoveries. Model 7 is still internal.</p>
+        <p><strong>Why it matters:</strong> good ideas in biology are getting cheap and the lab bench is becoming the bottleneck, while the same speed-up is reaching AI research itself. <a href="#world">What this means for the world</a></p>
       </div>
       <div class="scorecard">
         <h3>Top-rated leads in 24 hours</h3>
@@ -218,6 +220,19 @@
       <h2>Claims check</h2>
       <p class="lead">How the posts compare with the paper and the grant announcement.</p>
       <div id="checks"></div>
+    </section>
+
+    <section id="world">
+      <h2>What this means for the world</h2>
+      <p class="lead">Our interpretation, point by point. Each card names what in the sources it rests on.</p>
+      <div id="world-cards"></div>
+      <div class="split watch">
+        <div>
+          <h3>What to watch in 2027</h3>
+          <p>None of this is settled yet. These would show whether it holds up.</p>
+        </div>
+        <ul id="watch"></ul>
+      </div>
     </section>
 
     <section id="model-seven">

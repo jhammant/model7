@@ -708,7 +708,8 @@ details li + li {
   margin-top: 4px;
 }
 
-#checks {
+#checks,
+#world-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
@@ -1060,5 +1061,27 @@ footer p {
     scroll-behavior: auto;
     animation: none;
     transition: none;
+  }
+}
+
+#world-cards article:last-child {
+  grid-column: auto;
+}
+.watch {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.watch ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.watch li + li {
+  margin-top: 10px;
+}
+@media (max-width: 840px) {
+  #world-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

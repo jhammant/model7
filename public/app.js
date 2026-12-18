@@ -1,4 +1,4 @@
-import { SOURCES, TEAM_SIZES, GRADER_CHECK, CLAIMS, RISK } from './data.js';
+import { SOURCES, TEAM_SIZES, GRADER_CHECK, CLAIMS, RISK, WORLD, WATCH } from './data.js';
 import { leadsAt, equivalentTeam } from './calc.js';
 import { byId, models, dot, fmt, esc } from './plot.js';
 import { helix } from './helix.js';
@@ -89,6 +89,16 @@ function claims() {
   }).join('');
 }
 
+function world() {
+  byId('world-cards').innerHTML = WORLD.map(({ area, title, text, source, basis }) => `<article>
+      <span class="chip context">${esc(area)}</span>
+      <h3>${esc(title)}</h3>
+      <p>${esc(text)}</p>
+      ${link(SOURCES[source], `Based on: ${SOURCES[source].title}, ${basis}`)}
+    </article>`).join('');
+  byId('watch').innerHTML = WATCH.map((s) => `<li>${esc(s)}</li>`).join('');
+}
+
 function risk() {
   const status = RISK.status.replace('Not released; all', 'Anthropic has not released it. All');
   const estimate = RISK.acceleration.split(': ')[1];
@@ -122,6 +132,7 @@ export function boot() {
   campaigns();
   dna();
   claims();
+  world();
   risk();
   sources();
 }
