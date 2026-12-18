@@ -1,6 +1,6 @@
 {
-  "title": "Is one Model 7 worth 30 Mythos agents?",
-  "description": "An interactive, plain-English guide to Anthropic's Claude Conjectures paper: what the charts actually show, what it means for science, medicine and AI, and how the viral Model 7 claims stack up.",
+  "title": "Anthropic's Claude Conjectures paper, explained",
+  "description": "An interactive, plain-English guide to Anthropic's Claude Conjectures paper: how much better each model is at finding new biology, how far the leads have been tested, and what it means for science, medicine and AI.",
   "static": "public",
   "host": "model7.hammantlabs.com",
   "table": false

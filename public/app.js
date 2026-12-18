@@ -1,4 +1,4 @@
-import { SOURCES, TEAM_SIZES, GRADER_CHECK, CLAIMS, RISK, WORLD, WATCH } from './data.js';
+import { SOURCES, TEAM_SIZES, GRADER_CHECK, QUESTIONS, RISK, WORLD, WATCH } from './data.js';
 import { leadsAt, equivalentTeam } from './calc.js';
 import { byId, models, dot, fmt, esc } from './plot.js';
 import { helix } from './helix.js';
@@ -39,14 +39,14 @@ function overview() {
   document.querySelector('.illustration').innerHTML = helix();
   byId('date').dateTime = SOURCES.paper.date;
   byId('date').textContent = date(SOURCES.paper.date);
-  const [solo, , team, largest] = TEAM_SIZES;
+  const [solo, ten, , largest] = TEAM_SIZES;
   const estimate = equivalentTeam('model7', solo, 'mythos52');
   const about = Math.round(estimate.agents / 10) * 10;
   byId('answer').innerHTML =
-    `One Model 7 agent matches <strong>about ${about} Mythos 5.2 agents</strong>, a little short of ${team}. It beats ${largest} Opus 5.5 agents.`;
+    `One Model 7 agent matches <strong>about ${about} Mythos 5.2 agents</strong>, and ${ten} Model 7 agents match ${largest} of them. Even ${largest} Opus 5.5 agents find fewer top-rated leads than a single Model 7 agent.`;
   const entries = [
-    ['model7', solo],
-    ['mythos52', team],
+    ['model7', ten],
+    ['mythos52', largest],
     ['opus55', largest],
   ];
   byId('scores').innerHTML = entries
@@ -55,34 +55,18 @@ function overview() {
         `<div><span>${dot(id)}${n} ${models[id].label}</span><strong>${id === 'opus55' ? '≤' : ''}${fmt(leadsAt(id, n))}</strong></div>`
     )
     .join('');
-  const [reddit, followUp, post] = SOURCES.social;
-  byId('social').innerHTML =
-    `${link(post, 'X')} and Reddit (${link(reddit, 'first thread')}, ${link(followUp, 'second thread')})`;
   byId('larger').textContent = list.format(TEAM_SIZES.slice(1).map(String)) + ' agents';
   const ratios = Object.values(GRADER_CHECK.byGrader);
   byId('bias').textContent =
     `Could Model 7 favour its own work? When other models checked samples, the advantage over Mythos 5.2 held at roughly ${Math.round(Math.min(...ratios))} to ${Math.round(Math.max(...ratios))} times as many top-rated leads per token.`;
 }
 
-function claims() {
-  const titles = {
-    supported: 'Supported',
-    roughly: 'Roughly',
-    partly: 'Partly',
-    misread: 'Misread',
-    context: 'Context',
-  };
-  byId('checks').innerHTML = CLAIMS.map(({ claim, verdict, finding, source }, i) => {
+function questions() {
+  byId('checks').innerHTML = QUESTIONS.map(({ question, answer, tone, finding, source }, i) => {
     const reference = source.startsWith('Announcement') ? SOURCES.announcement : SOURCES.paper;
-    // The two linked claims share a subject. Make each card stand on its own.
-    if (claim.startsWith('…')) {
-      claim = claim.replace('…or', 'One Model 7 agent beats');
-      const largest = TEAM_SIZES.at(-1);
-      finding = `One Model 7 agent scored about ${fmt(leadsAt('model7', TEAM_SIZES[0]))}. Even the upper limit for ${largest} Opus 5.5 agents was only about ${fmt(leadsAt('opus55', largest))}.`;
-    }
-    return `<article id="claim-${i + 1}">
-      <span class="chip ${verdict}">${titles[verdict]}</span>
-      <h3>${esc(claim)}</h3>
+    return `<article id="number-${i + 1}">
+      <span class="chip ${tone}">${esc(answer)}</span>
+      <h3>${esc(question)}</h3>
       <p>${esc(finding)}</p>
       ${link(reference, source)}
     </article>`;
@@ -110,7 +94,7 @@ function risk() {
 }
 
 function sources() {
-  const { paper, announcement, catalog, riskUpdate, social } = SOURCES;
+  const { paper, announcement, catalog, riskUpdate } = SOURCES;
   document.querySelectorAll('[data-source]').forEach((a) => {
     a.href = SOURCES[a.dataset.source].url;
   });
@@ -118,8 +102,7 @@ function sources() {
     <li>${link(paper)}<br>${esc(paper.authors)}, ${date(paper.date)}. An Anthropic technical paper, ${paper.pages} pages. It has not been peer reviewed.</li>
     <li>${link(announcement)}, ${date(announcement.date)}</li>
     <li>${link(catalog)}</li>
-    <li>${link(riskUpdate)}, ${date(riskUpdate.date)}</li>
-    <li>${social.map((s) => link(s, s.label)).join(' · ')}</li>`;
+    <li>${link(riskUpdate)}, ${date(riskUpdate.date)}</li>`;
 }
 
 export function boot() {
@@ -131,7 +114,7 @@ export function boot() {
   efficiency();
   campaigns();
   dna();
-  claims();
+  questions();
   world();
   risk();
   sources();

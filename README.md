@@ -1,14 +1,15 @@
-# Is one Model 7 worth 30 Mythos agents?
+# Anthropic’s Claude Conjectures paper, explained
 
 [Model 7](https://model7.hammantlabs.com/) is an interactive guide to Anthropic’s
 Claude Conjectures paper. Compare teams, replay a day of research, move the
-dividing week on the timeline and check the claims circulating online.
+dividing week on the timeline, read the key numbers and see what it means for
+the world.
 
 ## The short answer
 
-The gap is striking. In the controlled experiment, a single Model 7 agent
-matched roughly twenty Mythos 5.2 agents. It fell short of thirty, but beat
-even the upper limit for a hundred Opus 5.5 agents. Ten Model 7 agents and a
+Newer models find far more. In the controlled experiment, a single Model 7
+agent matched roughly twenty Mythos 5.2 agents and beat even the upper limit
+for a hundred Opus 5.5 agents. Ten Model 7 agents and a
 hundred Mythos 5.2 agents were very close. These scores count ideas graded
 by AI. Only four conjectures had early lab evidence at publication.
 Anthropic has kept Model 7 internal.
@@ -67,10 +68,6 @@ The social metadata points to a separately supplied `og.png`.
 - [Introducing Claude Conjectures](https://www.anthropic.com/conjectures)
   and the [conjecture catalogue](https://conjectures.claude.com/).
 - [December 2026 AI R&D Risk Update](https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf).
-- The [X post](https://x.com/Dr_Singularity/status/2133660252059148447)
-  and two r/accelerate threads, [first](https://www.reddit.com/r/accelerate/s/fRcGGpKBZn)
-  and [second](https://www.reddit.com/r/accelerate/s/gKWBG2KAam). The threads
-  did not load for us. We used the claims supplied to us and the X post.
 
 ## Licence
 

@@ -11,7 +11,7 @@ import {
   RACE_30,
   PER_TOKEN,
   GRADER_CHECK,
-  CLAIMS,
+  QUESTIONS,
   DNA_BENCH,
   REDERIVE,
   WEEKLY_YIELD,
@@ -86,10 +86,17 @@ test('each period accounts for all grades', () => {
   }
 });
 
-test('claims have recognised verdicts, findings and sources', () => {
-  const verdicts = new Set(['supported', 'roughly', 'partly', 'misread', 'context']);
-  for (const { claim, verdict, finding, source } of CLAIMS) {
-    assert.ok(verdicts.has(verdict), claim);
-    assert.ok(claim && finding && source);
+test('key-number questions have a recognised tone, an answer, a finding and a source', () => {
+  const tones = new Set(['supported', 'partly', 'misread', 'context']);
+  for (const { question, answer, tone, finding, source } of QUESTIONS) {
+    assert.ok(tones.has(tone), question);
+    assert.ok(question && answer && finding && source);
+  }
+});
+
+test('key-number findings quote the figures in data.js', () => {
+  const text = QUESTIONS.map((q) => q.finding).join(' ');
+  for (const value of [TOP_RATED_24H.model7[0], TOP_RATED_24H.mythos52[1], TOP_RATED_24H.mythos52[2], TOP_RATED_24H.model7[1], TOP_RATED_24H.mythos52[3]]) {
+    assert.ok(text.includes(String(value)), `${value} missing`);
   }
 });
