@@ -12,6 +12,8 @@ import {
   PER_TOKEN,
   GRADER_CHECK,
   QUESTIONS,
+  RSI,
+  TOOL_BUILD,
   DNA_BENCH,
   REDERIVE,
   WEEKLY_YIELD,
@@ -99,4 +101,20 @@ test('key-number findings quote the figures in data.js', () => {
   for (const value of [TOP_RATED_24H.model7[0], TOP_RATED_24H.mythos52[1], TOP_RATED_24H.mythos52[2], TOP_RATED_24H.model7[1], TOP_RATED_24H.mythos52[3]]) {
     assert.ok(text.includes(String(value)), `${value} missing`);
   }
+});
+
+test('the RSI ladder runs from happening now to not yet, with one current step', () => {
+  const statuses = RSI.ladder.map((r) => r.status);
+  assert.deepEqual(statuses, ['done', 'now', 'early', 'not-yet']);
+  assert.ok(RSI.verdict.startsWith('Not fully'));
+  for (const { text, basis } of RSI.evidence) assert.ok(text && basis);
+  assert.ok(RSI.evidence.some((e) => e.text.includes('2.17')));
+});
+
+test('Model 7 highlight inputs are present and ahead of Model 4', () => {
+  assert.ok(DNA_BENCH.exonJunctions.model7 > DNA_BENCH.exonJunctions.augustus);
+  assert.ok(DNA_BENCH.systemsNamed.model7 > DNA_BENCH.systemsNamed.model4);
+  assert.ok(PER_TOKEN.model7 > PER_TOKEN.model4);
+  assert.ok(TOOL_BUILD.fasterLow >= 2 && TOOL_BUILD.fasterHigh <= 6);
+  assert.ok(REDERIVE.centralClaimStated.model7 > REDERIVE.centralClaimStated.model4);
 });

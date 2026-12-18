@@ -14,6 +14,15 @@ hundred Mythos 5.2 agents were very close. These scores count ideas graded
 by AI. Only four conjectures had early lab evidence at publication.
 Anthropic has kept Model 7 internal.
 
+## Have we hit recursive self-improvement?
+
+Not fully, by Anthropic's own account. Its December 2026 risk update says its
+models cannot build their successors without people. But it says Model 7
+crosses its "Automated R&D in key domains" threshold: AI progress is running at
+about 2.17 times the historical pace, likely in substantial part because of AI,
+and models have begun to make some improvements entirely on their own. The page
+sets this out as a four-step ladder, with each step's status from the report.
+
 ## What it means
 
 The page's "What this means for the world" section sets out our reading, each

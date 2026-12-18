@@ -162,6 +162,29 @@ export const RISK = {
   ],
 };
 
+// Model 7's tool-building result (Fig. 2h): teams of 10 agents built structural alignment
+// pipelines; Model 7's was more sensitive and 2 to 6 times faster than Model 4's.
+export const TOOL_BUILD = { fasterLow: 2, fasterHigh: 6, versus: 'model4', source: 'Fig. 2h' };
+
+// Have we hit recursive self-improvement? From the December 2026 AI R&D Risk Update.
+// The ladder is our framing; each rung's status and note paraphrase the report.
+export const RSI = {
+  verdict: 'Not fully. But the loop has started.',
+  summary: 'Anthropic says its models cannot build their own successors without people, which is what full recursive self-improvement (RSI) would mean. But it thinks AI is now a big part of why AI is improving about twice as fast as it used to, and it has started to see models make some improvements entirely on their own.',
+  ladder: [
+    { rung: 'AI helps researchers with parts of the work', status: 'done', label: 'Happening', note: 'Researchers hand over implementation and experiments, so they can try more ideas.' },
+    { rung: 'AI speeds up AI research itself', status: 'now', label: 'Now, with Model 7', note: 'Progress at about 2x the historical pace, likely in substantial part because of AI. Model 7 crosses Anthropic’s “Automated R&D in key domains” threshold.' },
+    { rung: 'AI makes improvements on its own, end to end', status: 'early', label: 'Early signs', note: 'Some cases in recent months of models taking an improvement from idea to validated result alone. Not yet a large part of progress.' },
+    { rung: 'Full RSI: AI builds its successor with no one involved', status: 'not-yet', label: 'Not yet', note: 'Anthropic says its models cannot do this today, but that systems across the industry plausibly could in the relatively near future unless the frontier is deliberately paced.' },
+  ],
+  evidence: [
+    { text: 'Its capability index puts the pace of AI progress at about 2.17 times the historical rate (95% range 1.74 to 2.67). Other internal metrics point the same way.', basis: 'Section 2.1; Table 2.3.A' },
+    { text: 'The speed-up began in 2025 mostly for other reasons. Anthropic now thinks AI drives a substantial part of it, and that progress would probably have slowed back down without AI.', basis: 'Section 2.2; Section 2.3' },
+    { text: 'Interviews with researchers suggest typical speed-ups of around 2x or more, plausibly rising. Anthropic also says it now finds it hard to make confident statements about its best models’ limitations.', basis: 'Table 2.3.B; Section 1' },
+    { text: 'It stresses that progress can speed up well before the loop is closed: when AI takes over parts of research, people spend more time on the parts it cannot do yet.', basis: 'Section 2.3' },
+  ],
+};
+
 // What this means for the world. Our interpretation, each point tied to what the sources say.
 // `source` is a key of SOURCES; `basis` names the part of it the point rests on.
 export const WORLD = [

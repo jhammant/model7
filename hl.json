@@ -1,6 +1,6 @@
 {
   "title": "Anthropic's Claude Conjectures paper, explained",
-  "description": "An interactive, plain-English guide to Anthropic's Claude Conjectures paper: how much better each model is at finding new biology, how far the leads have been tested, and what it means for science, medicine and AI.",
+  "description": "An interactive, plain-English guide to Anthropic's Claude Conjectures paper and December risk update: how good Model 7 is, whether we have hit recursive self-improvement, and what it means for science, medicine and AI.",
   "static": "public",
   "host": "model7.hammantlabs.com",
   "table": false

@@ -1,4 +1,4 @@
-import { SOURCES, TEAM_SIZES, GRADER_CHECK, QUESTIONS, RISK, WORLD, WATCH } from './data.js';
+import { SOURCES, TEAM_SIZES, GRADER_CHECK, QUESTIONS, RISK, WORLD, WATCH, PER_TOKEN, DNA_BENCH, REDERIVE, TOOL_BUILD, RSI } from './data.js';
 import { leadsAt, equivalentTeam } from './calc.js';
 import { byId, models, dot, fmt, esc } from './plot.js';
 import { helix } from './helix.js';
@@ -83,13 +83,48 @@ function world() {
   byId('watch').innerHTML = WATCH.map((s) => `<li>${esc(s)}</li>`).join('');
 }
 
+function modelSeven() {
+  byId('model7-intro').textContent =
+    'Model 7 is Anthropic’s newest model. It has not been released: Anthropic runs it only internally, in restricted computing clusters. In the paper’s controlled tests it came out ahead of the Claude models before it on every measure below.';
+  const team = Math.round(equivalentTeam('model7', TEAM_SIZES[0], 'mythos52').agents / 10) * 10;
+  const { exonJunctions: exon, systemsNamed: systems } = DNA_BENCH;
+  const tiles = [
+    [`≈${team}`, 'Mythos 5.2 agents matched by one Model 7 agent', `Counting top-rated leads found in 24 hours. One Model 7 agent also beat a team of ${TEAM_SIZES.at(-1)} Opus 5.5 agents.`, 'Supplementary Fig. 7b'],
+    [`${fmt(PER_TOKEN.model7 / PER_TOKEN.mythos52)}×`, 'the top-rated leads per token of Mythos 5.2', `About ${fmt(PER_TOKEN.model7 / PER_TOKEN.model4)}× Model 4, the model before it, and about ${PER_TOKEN.statedFoldAcrossSix}× Opus 5.`, 'Fig. 4g'],
+    [`${exon.model7}%`, 'of exon junctions found by reading raw DNA', `With no tools. Model 4 found ${exon.model4}% and Mythos 5.2 ${exon.mythos52}%. AUGUSTUS, a standard gene-finding program, found ${exon.augustus}%.`, 'Fig. 2f'],
+    [`${systems.model7}%`, 'of recently published genetic systems named from the sequence', `Model 4 named ${systems.model4}% and Mythos 5.2 ${systems.mythos52}%. Specialist tools managed ${systems.specialistTools}%.`, 'Fig. 2g'],
+    [`${TOOL_BUILD.fasterLow}–${TOOL_BUILD.fasterHigh}×`, 'faster tools than Model 4 built for the same job', 'Teams of 10 agents built structural alignment pipelines. Model 7’s was also more sensitive.', TOOL_BUILD.source],
+    [`${REDERIVE.centralClaimStated.model7}%`, 'of conjectures whose main idea it rebuilt from anonymised data', `With no scientific literature to lean on. It recovered nearly every claim for ${REDERIVE.conjecturesWith90pctClaims.model7}% of them; Model 4 managed ${REDERIVE.conjecturesWith90pctClaims.model4}%.`, 'Fig. 4j,k'],
+  ];
+  byId('m7-tiles').innerHTML = tiles
+    .map(([value, label, detail, source]) => `<div class="tile">
+      <strong>${esc(value)}</strong>
+      <span>${esc(label)}</span>
+      <p>${esc(detail)}</p>
+      <small>${link(SOURCES.paper, source)}</small>
+    </div>`)
+    .join('');
+  byId('model7-note').textContent =
+    'All of these come from Anthropic’s own tests. Model 7 is internal, so nobody outside Anthropic can check them yet.';
+}
+
+function rsi() {
+  byId('rsi-verdict').textContent = RSI.verdict;
+  byId('rsi-summary').textContent = RSI.summary;
+  byId('ladder').innerHTML = RSI.ladder
+    .map(({ rung, status, label, note }) => `<li class="${status}">
+      <span class="chip">${esc(label)}</span>
+      <h3>${esc(rung)}</h3>
+      <p>${esc(note)}</p>
+    </li>`)
+    .join('');
+  byId('rsi-evidence').innerHTML = RSI.evidence
+    .map(({ text, basis }) => `<li>${esc(text)} <small>${link(SOURCES.riskUpdate, basis)}</small></li>`)
+    .join('');
+}
+
 function risk() {
-  const status = RISK.status.replace('Not released; all', 'Anthropic has not released it. All');
-  const estimate = RISK.acceleration.split(': ')[1];
-  byId('risk').innerHTML = `
-    <p>${esc(status)} Mythos 5.2 and Opus 5.5 are public.</p>
-    <p>${esc(RISK.threshold)} ${esc(RISK.riskLevel)}</p>
-    <p>Using its capability index, Anthropic estimates the pace of AI capability progress at ${esc(estimate)}</p>`;
+  byId('risk').innerHTML = `<p>${esc(RISK.riskLevel)} Anthropic is slowing itself down on purpose:</p>`;
   byId('actions').innerHTML = RISK.actions.map((s) => `<li>${esc(s)}</li>`).join('');
 }
 
@@ -115,6 +150,8 @@ export function boot() {
   campaigns();
   dna();
   questions();
+  modelSeven();
+  rsi();
   world();
   risk();
   sources();

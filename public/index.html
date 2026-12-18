@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anthropic’s Claude Conjectures paper, explained | Hammant Labs</title>
-  <meta name="description" content="An interactive, plain-English guide to Anthropic’s Claude Conjectures paper: how much better each model is at finding new biology, how far the leads have been tested, and what it means for the world.">
+  <meta name="description" content="An interactive, plain-English guide to Anthropic’s Claude Conjectures paper and risk update: how good Model 7 is, whether we have hit recursive self-improvement, and what it means for the world.">
   <link rel="canonical" href="https://model7.hammantlabs.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://model7.hammantlabs.com/">
   <meta property="og:title" content="Anthropic’s Claude Conjectures paper, explained">
-  <meta property="og:description" content="How much better each model is at finding new biology, how far the leads have been tested, and what it means for the world.">
+  <meta property="og:description" content="How good Model 7 is, whether we have hit recursive self-improvement, and what Anthropic’s new paper means for the world.">
   <meta property="og:image" content="https://model7.hammantlabs.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Anthropic’s Claude Conjectures paper, explained">
-  <meta name="twitter:description" content="How much better each model is at finding new biology, how far the leads have been tested, and what it means for the world.">
+  <meta name="twitter:description" content="How good Model 7 is, whether we have hit recursive self-improvement, and what Anthropic’s new paper means for the world.">
   <meta name="twitter:image" content="https://model7.hammantlabs.com/og.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -28,9 +28,10 @@
         <svg width="18" height="14" aria-hidden="true"><path d="M0 2h18M0 7h18M0 12h18" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
       <nav id="nav" aria-label="Main">
-        <a href="#study">The study</a>
+        <a href="#model7">Model 7</a>
+        <a href="#rsi">RSI</a>
         <a href="#calculator">Calculator</a>
-        <a href="#numbers">Key numbers</a>
+        <a href="#numbers">Numbers</a>
         <a href="#world">What it means</a>
         <a href="#sources">Sources</a>
         <a class="github" href="https://github.com/jhammant/model7">
@@ -46,9 +47,9 @@
       <div class="intro">
         <div class="byline">Independent explainer <span aria-hidden="true">/</span> <time id="date"></time></div>
         <h1>Anthropic’s <span class="marked">Claude Conjectures<svg aria-hidden="true" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M1 9Q41 -1 98 5Q101 7 95 7Q53 5 3 13Z" fill="#c85f47"/></svg></span> paper, explained</h1>
-        <p>Teams of Claude agents searched public genome and protein data for new biology. What the paper found, how the models compare, and what it means for the world.</p>
+        <p>Teams of Claude agents searched public genome and protein data for new biology. How good Model 7 is, whether AI has started improving itself, and what it means for the world.</p>
         <div class="actions">
-          <a class="primary" href="#calculator">Try the calculator
+          <a class="primary" href="#rsi">Have we hit RSI?
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg>
           </a>
           <a href="#world">What it means for the world <span aria-hidden="true">↓</span></a>
@@ -60,14 +61,42 @@
     <section class="answer" aria-labelledby="short">
       <div>
         <h2 id="short">The short answer</h2>
-        <p>Newer models find far more, and bigger teams keep adding to it. <span id="answer"></span></p>
-        <p>These are AI-graded leads, not confirmed discoveries. Model 7 is still internal.</p>
+        <p><strong>Model 7 is a big step up.</strong> <span id="answer"></span></p>
+        <p><strong>Have we hit recursive self-improvement?</strong> Not fully. Anthropic says its models can’t build their own successors without people. But it thinks AI is now a big part of why AI is improving about twice as fast as it used to. <a href="#rsi">The evidence</a></p>
+        <p>The biology results are AI-graded leads, not confirmed discoveries. Model 7 is still internal.</p>
         <p><strong>Why it matters:</strong> good ideas in biology are getting cheap and the lab bench is becoming the bottleneck, while the same speed-up is reaching AI research itself. <a href="#world">What this means for the world</a></p>
       </div>
       <div class="scorecard">
         <h3>Top-rated leads in 24 hours</h3>
         <div id="scores"></div>
         <small>Supplementary Fig. 7b, approximate counts</small>
+      </div>
+    </section>
+
+    <section id="model7">
+      <h2>How good is Model 7?</h2>
+      <p class="lead" id="model7-intro"></p>
+      <div id="m7-tiles"></div>
+      <p class="note" id="model7-note"></p>
+    </section>
+
+    <section id="rsi">
+      <h2>Have we hit recursive self-improvement?</h2>
+      <p class="verdict" id="rsi-verdict"></p>
+      <p class="lead" id="rsi-summary"></p>
+      <ol id="ladder"></ol>
+      <p class="note">The ladder is our framing. Each step’s status comes from <a data-source="riskUpdate">Anthropic’s December risk update</a>.</p>
+      <div class="split sub">
+        <div>
+          <h3>What Anthropic says</h3>
+          <ul id="rsi-evidence"></ul>
+        </div>
+        <div>
+          <h3>What Anthropic did</h3>
+          <div id="risk" class="prose"></div>
+          <ul id="actions"></ul>
+          <p class="note">How fast could this go? Our explainer of the Anthropic Institute’s paper on recursive self-improvement: <a href="https://singularity.hammantlabs.com/">Are we at the singularity?</a></p>
+        </div>
       </div>
     </section>
 
@@ -231,18 +260,6 @@
           <p>None of this is settled yet. These would show whether it holds up.</p>
         </div>
         <ul id="watch"></ul>
-      </div>
-    </section>
-
-    <section id="model-seven">
-      <h2>What is Model 7?</h2>
-      <div class="split">
-        <div id="risk" class="prose"></div>
-        <div>
-          <h3>What Anthropic did</h3>
-          <ul id="actions"></ul>
-          <a data-source="riskUpdate">Read the risk update <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
     </section>
 
