@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is one Model 7 worth 30 Mythos agents? | Hammant Labs</title>
+  <meta name="description" content="Compare Claude teams in Anthropic’s biology experiment. Check the viral claims against the figures and see how many leads reached the lab.">
+  <link rel="canonical" href="https://model7.hammantlabs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://model7.hammantlabs.com/">
+  <meta property="og:title" content="Is one Model 7 worth 30 Mythos agents?">
+  <meta property="og:description" content="Try the team-size calculator and check the claims against Anthropic’s Claude Conjectures paper.">
+  <meta property="og:image" content="https://model7.hammantlabs.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is one Model 7 worth 30 Mythos agents?">
+  <meta name="twitter:description" content="Try the team-size calculator and check the Claude Conjectures claims against the figures.">
+  <meta name="twitter:image" content="https://model7.hammantlabs.com/og.png">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#study">Skip to the study</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top"><img width="34" height="34" src="./favicon.svg" alt="">Hammant Labs</a>
+      <button type="button" id="menu" aria-controls="nav" aria-expanded="false">Menu
+        <svg width="18" height="14" aria-hidden="true"><path d="M0 2h18M0 7h18M0 12h18" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <nav id="nav" aria-label="Main">
+        <a href="#study">The study</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#claims">Claims check</a>
+        <a href="#sources">Sources</a>
+        <a class="github" href="https://github.com/jhammant/model7">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+            <path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+          </svg>GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="intro">
+        <div class="byline">Independent explainer <span aria-hidden="true">/</span> <time id="date"></time></div>
+        <h1>Is one Model 7 worth<br> <span class="marked">30<svg aria-hidden="true" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M1 9Q41 -1 98 5Q101 7 95 7Q53 5 3 13Z" fill="#c85f47"/></svg></span> Mythos agents?</h1>
+        <p>What Anthropic’s Claude Conjectures paper actually shows, checked against the posts going round.</p>
+        <div class="actions">
+          <a class="primary" href="#calculator">Try the calculator
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 1v15m-6-6 6 6 6-6"/></svg>
+          </a>
+          <a data-source="paper">Read the paper <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="illustration" aria-hidden="true"></div>
+    </div>
+    <noscript>Enable JavaScript to read the chart data and use the calculator.</noscript>
+    <section class="answer" aria-labelledby="short">
+      <div>
+        <h2 id="short">The short answer</h2>
+        <p>The chart is real. The gap is striking. <span id="answer"></span></p>
+        <p>These are AI-graded leads, not confirmed discoveries. Model 7 is still internal.</p>
+      </div>
+      <div class="scorecard">
+        <h3>Top-rated leads in 24 hours</h3>
+        <div id="scores"></div>
+        <small>Supplementary Fig. 7b, approximate counts</small>
+      </div>
+    </section>
+    <p class="shared">The claim that one Model 7 agent beats both teams circulated on <span id="social"></span>. <a href="#claims">Check all the claims</a></p>
+
+    <section id="study">
+      <h2>What was actually measured?</h2>
+      <p class="lead">An agent is a copy of a model working on a task. Here, teams of Claude agents searched public genome and protein data for something new. They recorded each promising idea as a lead.</p>
+      <div class="split">
+        <div class="prose">
+          <h3>A day without human help</h3>
+          <p>In a controlled experiment, six models tackled the same three datasets for 24 hours at maximum reasoning effort. For each model and dataset, the researchers ran ten solo agents. They also ran three teams at each larger size (<span id="larger"></span>).</p>
+          <p>A coordinator helped each team share messages, leads and code. Some agents built tools. Others took on the job of finding flaws in their teammates’ ideas.</p>
+          <h3>Who decided what counted?</h3>
+          <p>Model 7 graded every lead. The wording was made neutral and the author hidden. Two blind graders checked each high score. Only grades 4 and 5 counted as <strong>top-rated</strong>.</p>
+          <p>Each lead counted in proportion to its estimated chance of being true. Nobody had calibrated those estimates against real outcomes. That weighting and averaging across runs explain the fractional scores.</p>
+        </div>
+        <div>
+          <figure id="rubric"></figure>
+          <p class="note" id="bias"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2>Team-size calculator</h2>
+      <p class="lead">Pick a team. Follow the dashed line to see how many agents of another model it would take to match that team’s score in a day.</p>
+      <div class="workbench">
+        <div class="controls">
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <div class="range-label"><label for="agents">Agents per team</label><output for="agents" id="count"></output></div>
+          <input id="agents" type="range" step="1">
+          <div class="ends" id="limits"></div>
+          <div id="matches" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <figure id="teams"></figure>
+      </div>
+      <p class="note">The dots are averages across runs, added up across the three datasets. Between dots we draw straight lines on a logarithmic team axis. Equal distances mean equal multiples of team size. The three older lines are too close to separate, so their band shows an upper limit. We stop at the largest team tested.</p>
+    </section>
+
+    <section id="race">
+      <h2>The 24-hour race</h2>
+      <p class="lead">Keep the teams the same size and watch the leads accumulate. Each team has <span id="race-size"></span> agents.</p>
+      <div class="workbench">
+        <div class="controls">
+          <div class="playback">
+            <button class="primary" id="play" type="button">Play</button>
+            <output id="time" for="hour" aria-live="off"></output>
+          </div>
+          <label class="sr" for="hour">Hours elapsed</label>
+          <input id="hour" type="range" min="0" step="0.1">
+          <h3>Top-rated leads</h3>
+          <div id="standings"></div>
+        </div>
+        <figure id="race-plot"></figure>
+      </div>
+      <p class="note">The race and the calculator trace different figures. The small differences at the finish are within the precision of reading a chart.</p>
+    </section>
+
+    <section id="tokens">
+      <h2>Per token, not per head</h2>
+      <p class="lead">A model might find more leads simply by writing more. A token is a small piece of text. Counting leads per billion output tokens lets us compare the same amount of writing.</p>
+      <div class="split">
+        <div class="prose" id="token-story"></div>
+        <div>
+          <div class="switch" role="group" aria-label="Vertical scale">
+            <button id="linear" type="button" aria-pressed="true">Linear</button>
+            <button id="log" type="button" aria-pressed="false">Log</button>
+          </div>
+          <figure id="token-plot"></figure>
+        </div>
+      </div>
+      <div class="split sub">
+        <div>
+          <h3>Does the grader matter?</h3>
+          <p>Other models rescored samples. Pooling team sizes, every grader still put Model 7 well ahead of Mythos 5.2. The test checks for favouritism. It cannot tell us whether the leads are true.</p>
+          <figure id="graders"></figure>
+        </div>
+        <div>
+          <h3>Could a smaller team catch up?</h3>
+          <p id="catch-explanation"></p>
+          <figure id="catch"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="funnel">
+      <h2 id="funnel-title"></h2>
+      <p class="lead">These totals cover the full search. Scientists selected ideas with strong evidence for a public catalogue. They called them conjectures because they still needed experiments.</p>
+      <div class="split">
+        <figure id="funnel-plot"></figure>
+        <div class="prose">
+          <h3>Where the leads came from</h3>
+          <p>The agents read raw DNA, revisited a published database called FLSHclust and compared 2.6 trillion pairs of protein structures. For that last search they built a fast comparison tool, VIA-align.</p>
+          <p>Model 4 ran for about seven weeks, then Model 7 for about four. High grades were rare in both periods.</p>
+          <figure id="grades"></figure>
+          <p class="note">Three of the four conjectures with early lab evidence came from older models.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="timing">
+      <h2 id="timing-title"></h2>
+      <p class="lead">The paper dates each conjecture to when it was first found. Move the marker to change the dividing week. The shaded periods stay fixed.</p>
+      <div class="split timeline">
+        <div>
+          <p id="share" aria-live="polite"></p>
+          <figure id="weeks"></figure>
+          <div class="range-label">
+            <label for="week">Dividing week</label>
+            <button class="text" id="reset" type="button">Reset to switch</button>
+          </div>
+          <input type="range" id="week" step="0.1">
+          <details><summary>Highlighted conjectures</summary><ul id="highlights"></ul></details>
+        </div>
+        <div class="prose">
+          <h3>A date does not identify the author</h3>
+          <p id="dated"></p>
+          <p>All models in use counted. The datasets, prompts and numbers of agents also changed. A jump in weekly yield cannot tell us how much credit belongs to the new model alone.</p>
+          <figure id="weekly"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="dna">
+      <h2>Can a model read DNA?</h2>
+      <p class="lead">In the search the authors call genome gazing, the models read up to 64,000 DNA letters at a time without tools. That added up to about 601 billion bases from 533,564 genomes.</p>
+      <div class="split">
+        <div>
+          <p>One test asked the models to spot exon junctions, where pieces of a gene join up. Dashed lines mark the specialist tools’ scores.</p>
+          <figure id="junctions"></figure>
+        </div>
+        <div>
+          <p>Another asked them to name biological systems from the sequence. The specialist tools had a much lower score on this task.</p>
+          <figure id="systems"></figure>
+        </div>
+      </div>
+      <div class="split sub">
+        <div class="prose">
+          <h3>Could they work it out again?</h3>
+          <p>With anonymised data and no scientific literature, the models tried to reconstruct the conjectures. Stating the main idea was easier than recovering nearly every claim.</p>
+          <p id="withheld"></p>
+          <p>Reconstructing an idea shows how much the data tell us. It still takes an experiment to check it.</p>
+        </div>
+        <figure id="rederive"></figure>
+      </div>
+    </section>
+
+    <section id="claims">
+      <h2>Claims check</h2>
+      <p class="lead">How the posts compare with the paper and the grant announcement.</p>
+      <div id="checks"></div>
+    </section>
+
+    <section id="model-seven">
+      <h2>What is Model 7?</h2>
+      <div class="split">
+        <div id="risk" class="prose"></div>
+        <div>
+          <h3>What Anthropic did</h3>
+          <ul id="actions"></ul>
+          <a data-source="riskUpdate">Read the risk update <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <aside id="reading">
+      <h2>Our reading, not Anthropic’s</h2>
+      <p>The multiplier gets the attention, but the slope is the story. Per token, the yield of highly rated leads rose about fiftyfold across six models, roughly exponentially in capability, and bigger teams kept adding more. If that holds, good ideas in biology stop being scarce. Testing them does not get cheaper the same way: <span id="bench"></span>. The bottleneck moves to the bench.</p>
+    </aside>
+
+    <section id="sources">
+      <h2>Sources and method</h2>
+      <div class="split">
+        <div>
+          <ul id="references"></ul>
+          <p class="note">We could not load the Reddit threads. The wording checked here comes from the claims shared with us and the X post.</p>
+        </div>
+        <div class="prose">
+          <h3>How to read the numbers</h3>
+          <p>We measured pixel positions against each chart’s own ticks. Allow about ±1 lead or ±2% for percentages. These limits describe how precisely we can read the chart. They do not measure how much results vary between runs.</p>
+          <p>Team scores, time traces, capability scores, token yields and grader comparisons are readings. The funnel, grade shares, catch-up estimates and reconstruction scores are printed values. The DNA charts mix both.</p>
+          <p>Open the data beneath a figure for the numbers behind it. The <a href="https://github.com/jhammant/model7/blob/main/ENGINE.md">calculation notes</a> cover interpolation and the fitted curve.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>An independent explainer. Not affiliated with or endorsed by Anthropic.</p>
+    <a href="https://github.com/jhammant/model7">GitHub</a>
+    <a href="https://github.com/jhammant/model7/blob/main/LICENSE">MIT licence</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
