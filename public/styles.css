@@ -1231,3 +1231,58 @@ footer p {
 #nav a {
   white-space: nowrap;
 }
+
+/* One Model 7 agent against 100 Opus 5.5 agents */
+.versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px 40px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: clamp(24px, 4vw, 44px);
+  margin: 8px 0 36px;
+}
+.versus .side {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.versus .dots svg {
+  width: clamp(110px, 14vw, 170px);
+  height: auto;
+  display: block;
+}
+.versus strong {
+  font: 400 clamp(56px, 6.5vw, 92px)/1 var(--serif);
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+.versus .side:first-child strong {
+  color: var(--rust);
+}
+.versus span {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 16em;
+}
+.versus span b {
+  color: var(--ink);
+}
+.versus .beat {
+  font: italic 400 clamp(28px, 3vw, 40px)/1 var(--serif);
+  color: var(--rust);
+}
+.versus .note {
+  grid-column: 1 / -1;
+  text-align: center;
+  max-width: 70ch;
+  margin: 10px auto 0;
+}
+@media (max-width: 680px) {
+  .versus {
+    grid-template-columns: 1fr;
+  }
+}
